@@ -47,6 +47,12 @@ RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" \
 COPY docker/ros_entrypoint.sh /ros_entrypoint.sh
 RUN chmod +x /ros_entrypoint.sh
 
+RUN printf '%s\n' \
+    'source /opt/ros/jazzy/setup.bash' \
+    'source /opt/vectornav_ws/install/setup.bash' \
+    >> /home/ubuntu/.bashrc \
+    && chown ubuntu:ubuntu /home/ubuntu/.bashrc
+
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}
 
